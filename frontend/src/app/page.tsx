@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+
+const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, "");
+const apiUrl = (path: string) => `${API_BASE}${path}`;
 import {
   Layers,
   Scale,
@@ -207,7 +210,7 @@ export default function Home() {
   const fetchLive = async () => {
     setRefreshing(true);
     try {
-      const res = await fetch("/api/market/live", {
+      const res = await fetch(apiUrl("/api/market/live"), {
         signal: AbortSignal.timeout(15000),
       });
       if (!res.ok) throw new Error(`Backend HTTP ${res.status}`);
@@ -225,7 +228,7 @@ export default function Home() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/market/live", {
+    fetch(apiUrl("/api/market/live"), {
       signal: AbortSignal.timeout(15000),
     })
       .then((res) => {
@@ -253,7 +256,7 @@ export default function Home() {
   useEffect(() => {
     if (!feed) return;
     let cancelled = false;
-    fetch("/api/stage1/parity", {
+    fetch(apiUrl("/api/stage1/parity"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(feed.macro),
@@ -271,7 +274,7 @@ export default function Home() {
   useEffect(() => {
     if (!pcpReq) return;
     let cancelled = false;
-    fetch("/api/stage1/put-call-parity", {
+    fetch(apiUrl("/api/stage1/put-call-parity"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(pcpReq),
@@ -289,7 +292,7 @@ export default function Home() {
   useEffect(() => {
     if (!akhzaReq) return;
     let cancelled = false;
-    fetch("/api/stage1/akhza-ytm", {
+    fetch(apiUrl("/api/stage1/akhza-ytm"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(akhzaReq),
@@ -307,7 +310,7 @@ export default function Home() {
   useEffect(() => {
     if (!marginReq) return;
     let cancelled = false;
-    fetch("/api/stage1/margin", {
+    fetch(apiUrl("/api/stage1/margin"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(marginReq),
@@ -325,7 +328,7 @@ export default function Home() {
   useEffect(() => {
     if (!bsmReq) return;
     let cancelled = false;
-    fetch("/api/stage2/bsm-chain", {
+    fetch(apiUrl("/api/stage2/bsm-chain"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(bsmReq),
@@ -343,7 +346,7 @@ export default function Home() {
   useEffect(() => {
     if (!stratReq) return;
     let cancelled = false;
-    fetch("/api/stage3/analyze", {
+    fetch(apiUrl("/api/stage3/analyze"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(stratReq),
@@ -361,7 +364,7 @@ export default function Home() {
   useEffect(() => {
     if (!volReq) return;
     let cancelled = false;
-    fetch("/api/stage4/vol-surface", {
+    fetch(apiUrl("/api/stage4/vol-surface"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(volReq),
@@ -379,7 +382,7 @@ export default function Home() {
   useEffect(() => {
     if (!svjReq) return;
     let cancelled = false;
-    fetch("/api/stage5/svj-analyze", {
+    fetch(apiUrl("/api/stage5/svj-analyze"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(svjReq),
@@ -397,7 +400,7 @@ export default function Home() {
   useEffect(() => {
     if (!advReq) return;
     let cancelled = false;
-    fetch("/api/stage6/recommend", {
+    fetch(apiUrl("/api/stage6/recommend"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
