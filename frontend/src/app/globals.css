@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --background: #070b14;
+  --foreground: #e5ecf6;
+  --font-sans-stack: "SF Pro Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans-stack);
+}
+
+body {
+  background: radial-gradient(circle at top right, #10192e 0%, #070b14 55%);
+  color: var(--foreground);
+  font-family: var(--font-sans-stack);
+}
+
+/* Modern financial tabular sans for all numeric readouts, inputs, and tables */
+.num-tabular {
+  font-family: "SF Pro Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv05" 1;
+  letter-spacing: -0.015em;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+::-webkit-scrollbar-thumb {
+  background: #24324d;
+  border-radius: 9999px;
+}

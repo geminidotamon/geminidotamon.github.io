@@ -1,0 +1,23 @@
+# Python / FastAPI
+backend/.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+*.pyo
+
+# Next.js / Node
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+
+# OS & Local Logs
+.DS_Store
+*.log
+.env
+.env.local
+
+# Local reference documents & screenshots
+*.PDF
+*.pdf
+IMAGE *.jpg
